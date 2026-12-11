@@ -1,37 +1,99 @@
-#  แบบฝึกหัด: การประมวลผลพร้อมกันในโปรแกรมเครือข่าย**Concurrent Network Programming**| | ||---|---|| **รายวิชา** | Network Programming || **เสนอ** | ศิวกุล คุณสุข || **จัดทำโดย** | พรัตน์ ฉัตรแก้ว รหัสนักศึกษา 6714952004 |---##  สรุปแบบฝึกหัดRepository นี้จัดทำขึ้นเพื่อส่งแบบฝึกหัดเรื่อง Concurrency ในเครือข่ายคอมพิวเตอร์ ประกอบด้วย 2 ส่วนหลัก:
-**Multithreading** – ดาวน์โหลดข้อมูลพร้อมกันด้วยการแบ่ง Thread
-**Asynchronous Programming** – ใช้ asyncio และ aiohttp ดึงข้อมูลแบบไม่บล็อกการทำงาน (Non-blocking I/O)
----##  โครงสร้างโปรเจกต์
-text
+# 🧵 แบบฝึกหัด: การประมวลผลพร้อมกันในโปรแกรมเครือข่าย
+**Concurrent Network Programming**
+
+| | |
+|---|---|
+| **รายวิชา** | Network Programming |
+| **เสนอ** | ศิวกุล คุณสุข |
+| **จัดทำโดย** | นายพรัตน์ ฉัตรแก้ว รหัสนักศึกษา 6714952004 |
+
+---
+
+## 📌 สรุปแบบฝึกหัด
+
+Repository นี้จัดทำขึ้นเพื่อส่งแบบฝึกหัดเรื่อง Concurrency ในเครือข่ายคอมพิวเตอร์ ประกอบด้วย 2 ส่วนหลัก:
+
+1. **Multithreading** – ดาวน์โหลดข้อมูลพร้อมกันด้วยการแบ่ง Thread
+2. **Asynchronous Programming** – ใช้ `asyncio` และ `aiohttp` ดึงข้อมูลแบบไม่บล็อกการทำงาน (Non-blocking I/O)
+
+---
+
+## 📁 โครงสร้างโปรเจกต์
+
+```text
 .
 ├── Multithreading/        # แบบฝึกหัดที่ 1
 ├── Asynchronous/          # แบบฝึกหัดที่ 2
 └── project/               # แบบฝึกหัดที่ 3
 
+```
 
-[ Multithreading](./Multithreading)
-[ Asynchronous](./Asynchronous)
-[ project](./project)
----##  วิธีติดตั้งและรันโปรแกรม### 1. ติดตั้งไลบรารีที่จำเป็น
-bash
+- [📂 Multithreading](./Multithreading)
+- [📂 Asynchronous](./Asynchronous)
+- [📂 project](./project)
+
+---
+
+## ⚙️ วิธีติดตั้งและรันโปรแกรม
+
+### 1. ติดตั้งไลบรารีที่จำเป็น
+
+```bash
 # สำหรับ Multithreading
 pip install requests
 
-
 # สำหรับ Asynchronous
 pip install aiohttp
+```
+
 ### 2. รันแบบฝึกหัดที่ 1 (Multithreading)
-bash
+
+```bash
 python Multithreading/Multithreading.py
+```
+
 ### 3. รันแบบฝึกหัดที่ 2 (Asynchronous)
-bash
+
+```bash
 python Asynchronous/Asynchronous.py
----##  ผลการทำงานและคำอธิบาย###  แบบฝึกหัดที่ 1: Multithreadingใช้ไลบรารี threading เริ่มดาวน์โหลดหน้าเว็บหลาย URL พร้อมกัน โดยไม่ต้องรอให้งานก่อนหน้าเสร็จ**ภาพผลลัพธ์การรัน**![ผลลัพธ์ Multithreading](./Multithreading/result.png)
- **คำอธิบาย:** จากภาพจะเห็นว่าข้อความ Starting download ของทุก URL ถูกพิมพ์ออกมาไล่เลี่ยกันทันที แสดงว่าแต่ละ Thread ทำงานขนานกันไปพร้อม ๆ กัน
-###  แบบฝึกหัดที่ 2: Asynchronous Programming (Asyncio)ใช้ asyncio และ aiohttp จัดการงานที่ต้องรอข้อมูลจากเครือข่าย โดยใช้ทรัพยากรน้อยกว่าการใช้ Thread**ภาพผลลัพธ์การรัน**![ผลลัพธ์ Asynchronous](./Asynchronous/result.png)
- **คำอธิบาย:** โปรแกรมรันหลายงานพร้อมกันภายใต้ Event Loop เพียงตัวเดียว ช่วยลดภาระหน่วยความจำและ CPU จึงมีประสิทธิภาพสูงกว่าเมื่อต้องรองรับ connection จำนวนมาก
----###  แบบฝึกหัดที่ 3: Button Click Logger (Flask + Docker)เว็บแอปพลิเคชันด้วย Flask ที่มีปุ่ม 5 ปุ่ม เมื่อมีผู้ใช้กดปุ่ม เซิร์ฟเวอร์จะบันทึกลงไฟล์ log.txt โดยรันอยู่ใน Docker container และใช้ threading.Lock ป้องกันการเขียนไฟล์พร้อมกัน**โครงสร้างโฟลเดอร์**
-text
+```
+
+---
+
+## 📸 ผลการทำงานและคำอธิบาย
+
+### 🔴 แบบฝึกหัดที่ 1: Multithreading
+
+ใช้ไลบรารี `threading` เริ่มดาวน์โหลดหน้าเว็บหลาย URL พร้อมกัน โดยไม่ต้องรอให้งานก่อนหน้าเสร็จ
+
+**ภาพผลลัพธ์การรัน**
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-11 114801" src="https://github.com/user-attachments/assets/e378b11f-a96d-4454-98d4-7e84e5c96618" />
+
+
+
+> **คำอธิบาย:** จากภาพจะเห็นว่าข้อความ `Starting download` ของทุก URL ถูกพิมพ์ออกมาไล่เลี่ยกันทันที แสดงว่าแต่ละ Thread ทำงานขนานกันไปพร้อม ๆ กัน
+
+### 🔵 แบบฝึกหัดที่ 2: Asynchronous Programming (Asyncio)
+
+ใช้ `asyncio` และ `aiohttp` จัดการงานที่ต้องรอข้อมูลจากเครือข่าย โดยใช้ทรัพยากรน้อยกว่าการใช้ Thread
+
+**ภาพผลลัพธ์การรัน**
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-11 115300" src="https://github.com/user-attachments/assets/b52a9a6c-3da4-4b67-9bc2-fa5260cc0e0e" />
+
+
+
+> **คำอธิบาย:** โปรแกรมรันหลายงานพร้อมกันภายใต้ Event Loop เพียงตัวเดียว ช่วยลดภาระหน่วยความจำและ CPU จึงมีประสิทธิภาพสูงกว่าเมื่อต้องรองรับ connection จำนวนมาก
+
+---
+### 🟢 แบบฝึกหัดที่ 3: Button Click Logger (Flask + Docker)
+
+เว็บแอปพลิเคชันด้วย Flask ที่มีปุ่ม 5 ปุ่ม เมื่อมีผู้ใช้กดปุ่ม เซิร์ฟเวอร์จะบันทึกลงไฟล์ `log.txt` โดยรันอยู่ใน Docker container และใช้ `threading.Lock` ป้องกันการเขียนไฟล์พร้อมกัน
+
+**โครงสร้างโฟลเดอร์**
+
+```text
 project/
 ├── app/
 │   ├── templates/
@@ -41,20 +103,31 @@ project/
 ├── Dockerfile
 ├── requirements.txt
 └── users.py
-**วิธีรัน** (PowerShell, รันในโฟลเดอร์ project)
-powershell
+```
+
+**วิธีรัน** (PowerShell, รันในโฟลเดอร์ `project`)
+
+```powershell
 docker build -t button-click-logger .
 docker run -d --name logger -p 5000:5000 -v "${PWD}\app:/app" button-click-logger
-เปิดเบราว์เซอร์ที่ http://localhost:5000 แล้วกดปุ่ม หรือจำลองผู้ใช้ 10 คน (คนละ 5 ครั้ง) ด้วย:
-powershell
-python users.py
-ตรวจสอบผล:
-powershell
-Get-Content .\app\log.txt
-**ส่วนโค้ดสำคัญ (Thread-safe logging)**
-python
-log_lock = threading.Lock()
+```
 
+เปิดเบราว์เซอร์ที่ `http://localhost:5000` แล้วกดปุ่ม หรือจำลองผู้ใช้ 10 คน (คนละ 5 ครั้ง) ด้วย:
+
+```powershell
+python users.py
+```
+
+ตรวจสอบผล:
+
+```powershell
+Get-Content .\app\log.txt
+```
+
+**ส่วนโค้ดสำคัญ (Thread-safe logging)**
+
+```python
+log_lock = threading.Lock()
 
 @app.route("/button_click", methods=["POST"])
 def button_click():
@@ -62,6 +135,15 @@ def button_click():
     with log_lock:  # ป้องกันการเขียนไฟล์พร้อมกัน
         with open(LOG_PATH, "a", encoding="utf-8") as log_file:
             log_file.write(f"Button {button} clicked\n")
-    return "Logged", 200
-**ภาพผลลัพธ์การรัน**![ผลลัพธ์ users.py](./project/result_users.png)![เนื้อหา log.txt](./project/result_log.png)
- **คำอธิบาย:** users.py ใช้ Multithreading จำลองผู้ใช้ 10 คนกดปุ่มพร้อมกัน ทุก request ได้สถานะ 200 และบันทึกลง log.txt ครบทุกบรรทัดโดยไม่ปนกัน เพราะ threading.Lock ทำให้ทีละ Thread เท่านั้นที่เขียนไฟล์ได้
+    return "Logged", 200<img width="1920" height="1080" alt="Screenshot 2026-12-11 120751" src="https://github.com/user-attachments/assets/66880340-ed7d-446a-94fd-0850317d008a" />
+
+```
+
+**ภาพผลลัพธ์การรัน**
+
+![Uploading Screenshot 2026-12-11 120751.png…]()
+
+
+> **คำอธิบาย:** `users.py` ใช้ Multithreading จำลองผู้ใช้ 10 คนกดปุ่มพร้อมกัน ทุก request ได้สถานะ `200` และบันทึกลง `log.txt` ครบทุกบรรทัดโดยไม่ปนกัน เพราะ `threading.Lock` ทำให้ทีละ Thread เท่านั้นที่เขียนไฟล์ได้
+
+---
