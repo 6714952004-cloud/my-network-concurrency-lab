@@ -141,7 +141,8 @@ def button_click():
 
 **ภาพผลลัพธ์การรัน**
 
-![Uploading Screenshot 2026-12-11 120751.png…]()
+<img width="1920" height="1080" alt="Screenshot 2026-12-11 120751" src="https://github.com/user-attachments/assets/8e75f8dc-39d8-4bde-9a8b-496bddd70386" />
+
 
 
 
