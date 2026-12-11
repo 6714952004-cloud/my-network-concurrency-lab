@@ -135,7 +135,7 @@ def button_click():
     with log_lock:  # ป้องกันการเขียนไฟล์พร้อมกัน
         with open(LOG_PATH, "a", encoding="utf-8") as log_file:
             log_file.write(f"Button {button} clicked\n")
-    return "Logged", 200<img width="1920" height="1080" alt="Screenshot 2026-12-11 120751" src="https://github.com/user-attachments/assets/66880340-ed7d-446a-94fd-0850317d008a" />
+    return "Logged", 200
 
 ```
 
