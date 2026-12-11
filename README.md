@@ -144,6 +144,7 @@ def button_click():
 ![Uploading Screenshot 2026-12-11 120751.png…]()
 
 
+
 > **คำอธิบาย:** `users.py` ใช้ Multithreading จำลองผู้ใช้ 10 คนกดปุ่มพร้อมกัน ทุก request ได้สถานะ `200` และบันทึกลง `log.txt` ครบทุกบรรทัดโดยไม่ปนกัน เพราะ `threading.Lock` ทำให้ทีละ Thread เท่านั้นที่เขียนไฟล์ได้
 
 ---
